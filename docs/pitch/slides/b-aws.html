@@ -1,0 +1,13 @@
+<section id="b-aws" class="sand" data-transition="fade">
+<p class="eyebrow">Backup · AWS</p>
+<h2>What AWS does, and why</h2>
+<table>
+<tr><th>Service</th><th>Job in ReturnIQ</th><th>Why this choice</th></tr>
+<tr><td><b>Amazon Bedrock</b><br>Nova Lite</td><td>Understands complaints in Urdu, Roman Urdu and English and returns structured JSON.</td><td>Handles mixed-language text well and costs a fraction of a cent per complaint.</td></tr>
+<tr><td><b>Amazon S3</b></td><td>Stores damage photos and voice notes as evidence for a case.</td><td>Private by default, encrypted at rest, only reachable through the app’s logged-in API.</td></tr>
+<tr><td><b>IAM</b></td><td>The app’s own user can only call the model and read or write its one bucket.</td><td>Least privilege: a leaked key can’t touch anything else.</td></tr>
+</table>
+<aside>Q: Why Bedrock instead of calling a model directly? It keeps data in the AWS account, uses IAM for access, and lets us swap models without code changes since we use the Converse API.
+Q: What does it cost a small shop? Nova Lite costs a tiny fraction of a cent per complaint, and S3 storage for photos is a few cents a month for a small shop. Don’t quote exact numbers unless you’ve checked the pricing page.
+Q: Where would it run in production? The plan is the backend on AWS (for example App Runner or EC2) with a managed PostgreSQL database; today it runs locally with SQLite for the demo.</aside>
+</section>
