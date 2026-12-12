@@ -1,0 +1,14 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+sqlalchemy>=2.0.36
+pydantic>=2.10.3
+pydantic-settings>=2.6.1
+python-jose[cryptography]>=3.3.0
+bcrypt>=4.2.1
+python-multipart>=0.0.19
+boto3>=1.35.0
+pytest>=8.3.4
+httpx>=0.28.1
+python-dotenv>=1.0.1
+# Optional PostgreSQL driver (install when using PostgreSQL DATABASE_URL):
+# psycopg[binary]>=3.2.0
