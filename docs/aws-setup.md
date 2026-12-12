@@ -25,7 +25,7 @@ If either is not configured, the app keeps working with a clearly labelled local
 {
   "Version": "2012-10-17",
   "Statement": [
-    {"Effect": "Allow", "Action": ["bedrock:InvokeModel", "bedrock:Converse"], "Resource": "*"},
+    {"Effect": "Allow", "Action": ["bedrock:InvokeModel"], "Resource": "*"},
     {"Effect": "Allow", "Action": ["s3:PutObject", "s3:GetObject"], "Resource": "arn:aws:s3:::returniq-evidence-<yourname>/*"}
   ]
 }
