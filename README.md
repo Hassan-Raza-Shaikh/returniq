@@ -42,15 +42,29 @@ npm run dev
 
 ---
 
-## 3-Minute Demo Walkthrough
-1. **Sign in** as `bilal@zayra.pk` (`Staff@123`).
-2. Open **New Complaint** and click the **"Roman Urdu: Wrong Size (Demo Script)"** preset:
-   > *"Mujhe medium size mila hai jabke maine large order kiya tha. Exchange karna hai."*
-3. Click **Interpret Complaint** — observe Roman Urdu detection, `WRONG_ITEM_OR_VARIANT` extraction, and `NO_MATCH` order prompt.
-4. Search `ZAY-1001` in Order Search, select Hamza Raza's order, and click **Create Case**.
-5. In **Case Detail**, inspect the line items and missing fulfilment event, then click **Run Policy Engine** — observe deterministic `NEEDS_REVIEW` (`FULFILMENT_DETAILS_MISSING`).
-6. Click **Generate Proposal & Draft**, edit the customer response, and click **Approve / Edit & Approve** with a reason.
-7. Record a `reverse_shipping` cost (e.g., `PKR 250.00`), inspect the **Immutable Audit Timeline**, and open **Analytics** to see return-request rate denominators and cost attribution.
+## 60-Second Live Demo
+The app opens on **Resolve a complaint**: one screen, three clicks, human approval kept.
+
+**Before you go on stage**
+1. Start the app (`./start_demo.sh` or `start_demo.bat`) and open http://127.0.0.1:8000.
+2. Click **Bilal Ahmed — Support Staff** on the sign-in screen (one click, no typing).
+3. Click **Reset demo data** (top right) and click it again to confirm. This deletes every practice case, so there are no duplicate-case warnings and case numbers start fresh. Your sign-in stays valid.
+   - Without the browser: stop the server, run `python -m data.seed_demo_data` from the repo root, start it again.
+
+**On stage (about 45 seconds)**
+1. **Wrong size sent** is already selected (Roman Urdu WhatsApp message about order ZAY-1011).
+2. Click **Analyze complaint**. Four steps tick off on the right:
+   understands the message (L ordered, M received) → finds order ZAY-1011 → our own packing record says **M**, so the claim is confirmed → 6 policy checks pass → reply drafted in Roman Urdu.
+3. Point at **Your decision**: "Nothing is sent until a person approves." Click **Approve exchange & send**.
+4. The **audit trail** appears: every step, who did it, and why.
+
+**If you have 15 more seconds:** click **Scam attempt** → **Analyze complaint**. The message tries to force a refund; it is flagged, nothing is refunded, and **Reject & send** is the suggested button.
+
+Other scenario: **Damaged item** shows the AI asking for a photo instead of guessing.
+
+The full workspace (Dashboard, Inbox, case detail, costs, analytics, policy editor) is still in the top navigation for Q&A.
+
+---
 
 ---
 
