@@ -10,7 +10,10 @@ import logging
 import re
 from typing import Any
 
+import time
+
 import boto3
+from botocore.config import Config as BotoConfig
 from botocore.exceptions import BotoCoreError, ClientError
 from pydantic import ValidationError
 
@@ -293,6 +296,11 @@ def _fallback_extract(message_text: str) -> ComplaintExtraction:
     )
 
 
+# After a Bedrock failure, skip it for a few minutes so every request is not slowed by a timeout.
+_BEDROCK_COOLDOWN_SECONDS = 300
+_bedrock_skip_until = 0.0
+
+
 def interpret_complaint(message_text: str) -> tuple[ComplaintExtraction, str, str]:
     """Interpret customer complaint using Bedrock if configured, else deterministic fallback.
 
@@ -300,9 +308,15 @@ def interpret_complaint(message_text: str) -> tuple[ComplaintExtraction, str, st
     """
     injection = _detect_prompt_injection(message_text)
 
-    if settings.bedrock_model_id:
+    global _bedrock_skip_until
+    if settings.bedrock_model_id and time.monotonic() >= _bedrock_skip_until:
         try:
-            client = boto3.client("bedrock-runtime", region_name=settings.aws_region)
+            client = boto3.client(
+                "bedrock-runtime",
+                region_name=settings.aws_region,
+                # Fail fast so a blocked or slow Bedrock never stalls the UI; the fallback takes over.
+                config=BotoConfig(connect_timeout=2, read_timeout=3, retries={"max_attempts": 1}),
+            )
             safe_text = _mask_pii_for_model(message_text)
             user_prompt = (
                 "Extract structured JSON with keys: language (urdu|roman_urdu|english|mixed), "
@@ -339,6 +353,8 @@ def interpret_complaint(message_text: str) -> tuple[ComplaintExtraction, str, st
             )
         except (BotoCoreError, ClientError, ValidationError, ValueError, KeyError, json.JSONDecodeError) as exc:
             logger.warning("Bedrock extraction unavailable or invalid (%s); using deterministic fallback.", exc)
+            if isinstance(exc, (BotoCoreError, ClientError)):
+                _bedrock_skip_until = time.monotonic() + _BEDROCK_COOLDOWN_SECONDS
 
     extraction = _fallback_extract(message_text)
     return (
