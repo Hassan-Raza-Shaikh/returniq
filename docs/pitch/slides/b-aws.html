@@ -7,7 +7,8 @@
 <tr><td><b>Amazon S3</b></td><td>Stores damage photos and voice notes as evidence for a case.</td><td>Private by default, encrypted at rest, only reachable through the app’s logged-in API.</td></tr>
 <tr><td><b>IAM</b></td><td>The app’s own user can only call the model and read or write its one bucket.</td><td>Least privilege: a leaked key can’t touch anything else.</td></tr>
 </table>
-<aside>Q: Why Bedrock instead of calling a model directly? It keeps data in the AWS account, uses IAM for access, and lets us swap models without code changes since we use the Converse API.
+<aside>Q: Is AWS actually running? Be honest: the Bedrock and S3 code is in the repo and the IAM user and keys are set up, but the account is still pending AWS verification, so Bedrock and the S3 bucket can’t be switched on yet. The app shows which engine it used under the Analyze button.
+Q: Why Bedrock instead of calling a model directly? It keeps data in the AWS account, uses IAM for access, and lets us swap models without code changes since we use the Converse API.
 Q: What does it cost a small shop? Nova Lite costs a tiny fraction of a cent per complaint, and S3 storage for photos is a few cents a month for a small shop. Don’t quote exact numbers unless you’ve checked the pricing page.
 Q: Where would it run in production? The plan is the backend on AWS (for example App Runner or EC2) with a managed PostgreSQL database; today it runs locally with SQLite for the demo.</aside>
 </section>

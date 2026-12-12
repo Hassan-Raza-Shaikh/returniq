@@ -8,7 +8,7 @@
 <div class="row"><h3>Policy engine</h3><p>Plain Python rules on the active policy version: Eligible, Ineligible, Needs review or Needs info.</p></div>
 <div class="row"><h3>Database + S3</h3><p>Cases, costs in exact decimals, an append-only audit log. Evidence files in private S3.</p></div>
 </div>
-<aside>Q: Is it a real build or a mock-up? It’s a full FastAPI + React app with a database, 11 automated tests passing, and a working end-to-end flow. Code is public on GitHub.
+<aside>Q: Is it a real build or a mock-up? It’s a full FastAPI + React app with a database, automated tests passing, and a working end-to-end flow. Code is public on GitHub.
 Q: What if the AI is wrong? The AI only suggests. Staff see and can edit every extracted field before creating a case, and the eligibility decision never comes from the AI.
 Q: What if Bedrock is down or not configured? There’s a built-in, clearly labelled fallback that still handles the common phrasings, so the shop keeps working.
 Q: Multiple shops? Yes, every query is filtered by shop, and there’s a test that one shop can’t see another’s cases.</aside>

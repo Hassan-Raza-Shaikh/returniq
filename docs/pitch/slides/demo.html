@@ -2,22 +2,23 @@
 <p class="eyebrow">Live demo</p>
 <div class="demo">
 <div style="display:flex;flex-direction:column;justify-content:space-between">
-<div><p class="big">60s</p><h2 style="margin-top:24px">From complaint to approved exchange.</h2></div>
+<div><p class="big">60s</p><h2 style="margin-top:24px">From angry message to approved exchange.</h2></div>
 <p class="body" style="font-size:24px">Synthetic shop “Zayra Apparel”. All customers and orders are made up.</p>
 </div>
 <div class="timeline">
-<div class="tl"><span class="t">0:00</span><p>Paste a Roman Urdu complaint: <i>“Order ZAY-1011 mein large hoodie order ki thi par medium bheja gaya.”</i></p></div>
-<div class="tl"><span class="t">0:10</span><p>Interpret: language, issue and order found automatically.</p></div>
-<div class="tl"><span class="t">0:20</span><p>Create the case and run the policy check: <b>Eligible</b>, with each rule shown.</p></div>
-<div class="tl"><span class="t">0:35</span><p>Generate the proposal and the reply in Roman Urdu.</p></div>
-<div class="tl"><span class="t">0:45</span><p>Approve it, then show the audit trail.</p></div>
+<div class="tl"><span class="t">0:00</span><p>A Roman Urdu WhatsApp message: <i>large hoodie ordered, medium received.</i></p></div>
+<div class="tl"><span class="t">0:05</span><p>Analyze: it understands the message, finds order ZAY-1011 and checks our own packing record.</p></div>
+<div class="tl"><span class="t">0:20</span><p>Six policy checks pass, and a reply is drafted in Roman Urdu.</p></div>
+<div class="tl"><span class="t">0:30</span><p>A person approves the exchange. The audit trail shows who did what, and why.</p></div>
+<div class="tl"><span class="t">0:45</span><p>A scam message that tries to force a refund is flagged, and nothing is refunded.</p></div>
 </div>
 </div>
-<aside>[1:10 to 2:10] LIVE DEMO, 60 seconds. Have the app open and signed in as bilal@zayra.pk before you start, on the New Complaint page.
-1. Click the preset “Roman Urdu: Confirmed Warehouse Mismatch (ZAY-1011)”. Say: “A customer writes in Roman Urdu.”
-2. Click Interpret Complaint. Say: “It knows it’s Roman Urdu, it’s a wrong-size issue, and it found order ZAY-1011.”
-3. Create Case, then Run Policy Engine. Say: “The warehouse log shows we packed a medium, so the rules say Eligible, and here is every rule it checked.”
-4. Generate Proposal & Draft. Say: “It proposes an exchange and drafts the reply.”
-5. Approve. Say: “Nothing goes to the customer until a person approves, and it’s all in the audit log.”
-Backup if something breaks: use the “Wrong Size (Demo Script)” preset and search ZAY-1001 by hand. If Bedrock isn’t set up yet, the app shows a fallback notice; don’t claim Bedrock is live unless /health shows bedrock_configured: true.</aside>
+<aside>[1:10 to 2:10] LIVE DEMO. Before you go up: app open, signed in as Bilal Ahmed, Reset demo data clicked twice.
+[1:10] “Wrong size sent” is already selected. Say: “Here’s a real-looking WhatsApp message in Roman Urdu. The customer ordered a large hoodie and got a medium.”
+[1:15] Click Analyze complaint. Say: “ReturnIQ understands the message, finds order ZAY-1011, and checks our own packing record, which says we packed a medium. So the customer is right. All six policy checks pass, and it drafts a reply in Roman Urdu.”
+[1:40] Point at Your decision. Say: “Nothing is sent until a person approves.” Click Approve exchange & send.
+[1:45] Say: “And here is the audit trail: every step, who did it and why.”
+[1:55] Click Scam attempt, then Analyze complaint. Say: “This one says ignore your rules and refund me. It’s flagged, nothing is refunded, and it suggests rejecting.”
+[2:10] Back to the slides.
+If time is short, skip the scam part.</aside>
 </section>
