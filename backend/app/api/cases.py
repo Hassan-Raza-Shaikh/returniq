@@ -7,12 +7,13 @@ from pathlib import Path
 import uuid
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
-from fastapi.responses import FileResponse
+from fastapi.responses import Response
 from sqlalchemy.orm import Session, joinedload
 
 from app.api.orders import serialize_order
 from app.config import settings
 from app.db.session import get_db
+from app.services.storage_service import load_evidence, save_evidence
 from app.models.entities import (
     Case,
     CaseCost,
@@ -666,9 +667,10 @@ async def upload_case_evidence(
 
     safe_ext = Path(file.filename or "evidence.bin").suffix[:10]
     storage_key = f"{current_user.shop_id}/{case.id}/{uuid.uuid4().hex}{safe_ext}"
-    dest = Path(settings.evidence_dir) / storage_key
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_bytes(data)
+    try:
+        storage_key = save_evidence(storage_key, data, content_type)
+    except Exception as exc:  # S3 misconfigured or unreachable
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=f"Evidence storage failed: {exc.__class__.__name__}")
 
     ef = EvidenceFile(
         case_id=case.id,
@@ -700,7 +702,11 @@ def download_case_evidence(
     ef = db.query(EvidenceFile).filter(EvidenceFile.id == file_id, EvidenceFile.case_id == case.id).first()
     if not ef:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Evidence file not found.")
-    path = Path(settings.evidence_dir) / ef.storage_key
-    if not path.exists():
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Stored evidence file missing on disk.")
-    return FileResponse(path=str(path), media_type=ef.media_type, filename=ef.original_filename)
+    data = load_evidence(ef.storage_key)
+    if data is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Stored evidence file missing.")
+    return Response(
+        content=data,
+        media_type=ef.media_type,
+        headers={"Content-Disposition": f'attachment; filename="{ef.original_filename}"'},
+    )

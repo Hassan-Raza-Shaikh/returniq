@@ -62,9 +62,16 @@ Tests cover multilingual extraction, missing fulfilment `NEEDS_REVIEW`, confirme
 
 ---
 
+## AWS Services Used
+- **Amazon Bedrock**: multilingual complaint understanding (Urdu / Roman Urdu / English) via the `converse` API, with PII masking and strict schema validation.
+- **Amazon S3**: private, SSE-encrypted storage for customer evidence photos and voice notes.
+
+Setup takes about 10 minutes: see [docs/aws-setup.md](docs/aws-setup.md). `GET /health` reports `bedrock_configured` and `s3_configured`.
+
 ## Production PostgreSQL & Amazon Bedrock Configuration
 Copy `.env.example` to `.env` and configure:
 - `DATABASE_URL=postgresql://user:password@localhost:5432/returniq` (apply `backend/app/db/migrations/001_initial_schema.sql`)
+- `S3_BUCKET` (stores evidence uploads in a private, encrypted S3 bucket)
 - `AWS_REGION` & `BEDROCK_MODEL_ID` (enables Amazon Bedrock `converse()` extraction with automatic PII masking)
 - `JWT_SECRET` (long random secret)
 

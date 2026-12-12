@@ -50,7 +50,7 @@ app.include_router(analytics.router)
 
 @app.get("/health", tags=["system"])
 def health_check():
-    return {"status": "ok", "service": "ReturnIQ", "bedrock_configured": bool(settings.bedrock_model_id)}
+    return {"status": "ok", "service": "ReturnIQ", "bedrock_configured": bool(settings.bedrock_model_id), "s3_configured": bool(settings.s3_bucket)}
 
 
 # Serve built React frontend if present (enables single-command demo startup)

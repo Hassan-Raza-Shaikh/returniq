@@ -317,3 +317,31 @@ def test_urdu_script_and_analytics_endpoints():
         ui = client.get("/")
         assert ui.status_code == 200
         assert "ReturnIQ" in ui.text
+
+
+def test_s3_evidence_storage_roundtrip(monkeypatch):
+    """Evidence goes to a private, encrypted S3 object when S3_BUCKET is set."""
+    from app.services import storage_service
+
+    store = {}
+
+    class FakeBody:
+        def __init__(self, b):
+            self.b = b
+
+        def read(self):
+            return self.b
+
+    class FakeS3:
+        def put_object(self, **kw):
+            assert kw["ServerSideEncryption"] == "AES256"
+            store[(kw["Bucket"], kw["Key"])] = kw["Body"]
+
+        def get_object(self, Bucket, Key):
+            return {"Body": FakeBody(store[(Bucket, Key)])}
+
+    monkeypatch.setattr(storage_service.settings, "s3_bucket", "test-bucket")
+    monkeypatch.setattr(storage_service, "_s3", lambda: FakeS3())
+    key = storage_service.save_evidence("shop/case/x.png", b"img", "image/png")
+    assert key == "s3:evidence/shop/case/x.png"
+    assert storage_service.load_evidence(key) == b"img"
