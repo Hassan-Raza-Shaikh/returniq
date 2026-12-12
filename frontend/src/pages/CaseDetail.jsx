@@ -423,7 +423,7 @@ export default function CaseDetail({ caseId, currentUser, onBack }) {
                     type="text"
                     value={approvalReason}
                     onChange={(e) => setApprovalReason(e.target.value)}
-                    placeholder="Why approved, edited, or rejected"
+                    placeholder="Optional: why approved, edited, or rejected"
                     className="w-full px-3 py-1.5 text-xs border border-slate-300 rounded-lg"
                   />
                 </div>
@@ -446,7 +446,7 @@ export default function CaseDetail({ caseId, currentUser, onBack }) {
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  disabled={busy || !approvedAction || !approvedResponse || !approvalReason}
+                  disabled={busy || !approvedAction || !approvedResponse}
                   onClick={() =>
                     runAction(
                       () =>
@@ -454,7 +454,7 @@ export default function CaseDetail({ caseId, currentUser, onBack }) {
                           decision: 'EDITED_AND_APPROVED',
                           approved_action: approvedAction,
                           approved_response: approvedResponse,
-                          reason: approvalReason,
+                          reason: approvalReason.trim() || 'Approved after review',
                         }),
                       'Resolution approved and logged.'
                     )
@@ -483,7 +483,7 @@ export default function CaseDetail({ caseId, currentUser, onBack }) {
                 </button>
                 <button
                   type="button"
-                  disabled={busy || !approvedAction || !approvedResponse || !approvalReason}
+                  disabled={busy || !approvedAction || !approvedResponse}
                   onClick={() =>
                     runAction(
                       () =>
@@ -491,7 +491,7 @@ export default function CaseDetail({ caseId, currentUser, onBack }) {
                           decision: 'REJECTED',
                           approved_action: approvedAction,
                           approved_response: approvedResponse,
-                          reason: approvalReason,
+                          reason: approvalReason.trim() || 'Rejected after review',
                         }),
                       'Request rejected with audit reason.'
                     )
