@@ -345,3 +345,29 @@ def test_s3_evidence_storage_roundtrip(monkeypatch):
     key = storage_service.save_evidence("shop/case/x.png", b"img", "image/png")
     assert key == "s3:evidence/shop/case/x.png"
     assert storage_service.load_evidence(key) == b"img"
+
+
+def test_demo_reset_clears_practice_cases_and_keeps_session_valid():
+    with TestClient(app) as client:
+        headers = _login(client, "bilal@zayra.pk", "Staff@123")
+        before = len(client.get("/cases", headers=headers).json())
+        msg = "Order ZAY-1011 mein maine large hoodie order ki thi par medium bheja gaya. Exchange karna hai."
+        ext = client.post("/complaints/interpret", json={"message_text": msg, "channel": "whatsapp"}, headers=headers).json()["extraction"]
+        created = client.post(
+            "/cases",
+            json={"message_text": msg, "channel": "whatsapp", "extraction": ext, "order_id": "ord-1011", "priority": "NORMAL"},
+            headers=headers,
+        )
+        assert created.status_code == 201
+        assert len(client.get("/cases", headers=headers).json()) == before + 1
+
+        reset = client.post("/demo/reset", headers=headers)
+        assert reset.status_code == 200
+        # Same token still works and the practice case is gone
+        after = client.get("/cases", headers=headers)
+        assert after.status_code == 200
+        assert len(after.json()) == before
+        interp = client.post("/complaints/interpret", json={"message_text": msg, "channel": "whatsapp"}, headers=headers).json()
+        assert interp["order_match"]["duplicate_warning"] is None
+
+        assert client.post("/demo/reset").status_code == 401

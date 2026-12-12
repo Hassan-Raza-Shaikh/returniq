@@ -13,7 +13,7 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from app.api import analytics, auth, cases, complaints, orders, policies
+from app.api import analytics, auth, cases, complaints, demo, orders, policies
 from app.config import settings
 from data.seed_demo_data import seed_database
 
@@ -46,6 +46,7 @@ app.include_router(complaints.router)
 app.include_router(cases.router)
 app.include_router(policies.router)
 app.include_router(analytics.router)
+app.include_router(demo.router)
 
 
 @app.get("/health", tags=["system"])

@@ -104,6 +104,8 @@ export const api = {
     return request(`/cases/${caseId}/evidence`, { method: 'POST', body: fd })
   },
 
+  resetDemo: () => request('/demo/reset', { method: 'POST' }),
+
   getActivePolicy: () => request('/policies/active'),
   listPolicies: () => request('/policies'),
   createPolicy: (payload) =>
